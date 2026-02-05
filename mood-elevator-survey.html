@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Mood Check-In | Advocate Health Language Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2235;
+            --bg-elevated: #232d42;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-gradient: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+            --mood-grateful: #10b981;
+            --mood-wise: #14b8a6;
+            --mood-creative: #06b6d4;
+            --mood-resourceful: #3b82f6;
+            --mood-hopeful: #6366f1;
+            --mood-patient: #8b5cf6;
+            --mood-interested: #a855f7;
+            --mood-curious: #d946ef;
+            --mood-bored: #f97316;
+            --mood-irritated: #ef4444;
+            --mood-worried: #dc2626;
+            --mood-defensive: #b91c1c;
+            --mood-judgmental: #991b1b;
+            --mood-depressed: #7f1d1d;
+            --border-subtle: rgba(148, 163, 184, 0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .survey-container {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+        }
+
+        .survey-container::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(59, 130, 246, 0.12), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .survey-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-mark {
+            width: 56px;
+            height: 56px;
+            background: var(--accent-gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .week-display {
+            text-align: center;
+            background: var(--bg-secondary);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .week-display strong {
+            color: var(--text-primary);
+        }
+
+        .region-select {
+            margin-bottom: 1.5rem;
+        }
+
+        .region-select label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .region-select select {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.875rem 1rem;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .region-select select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .mood-scale {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mood-option {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            background: var(--bg-secondary);
+        }
+
+        .mood-option:hover {
+            background: var(--bg-elevated);
+            transform: translateX(4px);
+        }
+
+        .mood-option.selected {
+            border-color: currentColor;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .mood-option input {
+            display: none;
+        }
+
+        .mood-indicator {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .mood-name {
+            font-weight: 500;
+            flex: 1;
+        }
+
+        /* Mood colors */
+        .mood-14 { color: var(--mood-grateful); }
+        .mood-14 .mood-indicator { background: var(--mood-grateful); }
+        .mood-13 { color: var(--mood-wise); }
+        .mood-13 .mood-indicator { background: var(--mood-wise); }
+        .mood-12 { color: var(--mood-creative); }
+        .mood-12 .mood-indicator { background: var(--mood-creative); }
+        .mood-11 { color: var(--mood-resourceful); }
+        .mood-11 .mood-indicator { background: var(--mood-resourceful); }
+        .mood-10 { color: var(--mood-hopeful); }
+        .mood-10 .mood-indicator { background: var(--mood-hopeful); }
+        .mood-9 { color: var(--mood-patient); }
+        .mood-9 .mood-indicator { background: var(--mood-patient); }
+        .mood-8 { color: var(--mood-interested); }
+        .mood-8 .mood-indicator { background: var(--mood-interested); }
+        .mood-7 { color: var(--mood-curious); }
+        .mood-7 .mood-indicator { background: var(--mood-curious); }
+        .mood-6 { color: var(--mood-bored); }
+        .mood-6 .mood-indicator { background: var(--mood-bored); }
+        .mood-5 { color: var(--mood-irritated); }
+        .mood-5 .mood-indicator { background: var(--mood-irritated); }
+        .mood-4 { color: var(--mood-worried); }
+        .mood-4 .mood-indicator { background: var(--mood-worried); }
+        .mood-3 { color: var(--mood-defensive); }
+        .mood-3 .mood-indicator { background: var(--mood-defensive); }
+        .mood-2 { color: var(--mood-judgmental); }
+        .mood-2 .mood-indicator { background: var(--mood-judgmental); }
+        .mood-1 { color: var(--mood-depressed); }
+        .mood-1 .mood-indicator { background: var(--mood-depressed); }
+
+        .comment-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .comment-section label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-section textarea {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .comment-section textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .comment-section textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--accent-gradient);
+            border: none;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .privacy-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .privacy-note svg {
+            flex-shrink: 0;
+        }
+
+        /* Success State */
+        .success-view {
+            display: none;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .success-view.active {
+            display: block;
+        }
+
+        .survey-form.hidden {
+            display: none;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            animation: scaleIn 0.4s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .success-view h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #10b981;
+        }
+
+        .success-view p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .success-mood {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .another-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .another-btn:hover {
+            background: var(--bg-elevated);
+        }
+
+        /* Already Submitted State */
+        .already-submitted {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .already-submitted.show {
+            display: block;
+        }
+
+        .already-submitted p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .already-submitted .update-link {
+            color: #3b82f6;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="survey-container">
+        <div class="survey-card">
+            <div class="logo-mark">↑</div>
+            <h1>Weekly Mood Check-In</h1>
+            <p class="subtitle">Enterprise Language Services & Access</p>
+
+            <div class="week-display">
+                Week of <strong id="weekDisplay"></strong>
+            </div>
+
+            <div class="already-submitted" id="alreadySubmitted">
+                <p>✓ You've already submitted for this week. <span class="update-link" onclick="allowUpdate()">Update your response?</span></p>
+            </div>
+
+            <form class="survey-form" id="surveyForm">
+                <div class="region-select">
+                    <label for="region">Your Region (optional)</label>
+                    <select id="region">
+                        <option value="">— Select Region —</option>
+                        <option value="illinois">Illinois</option>
+                        <option value="wisconsin">Wisconsin</option>
+                        <option value="north-carolina">North Carolina</option>
+                        <option value="south-carolina">South Carolina</option>
+                        <option value="georgia">Georgia</option>
+                        <option value="alabama">Alabama</option>
+                    </select>
+                </div>
+
+                <p class="question-text">How are you feeling this week?</p>
+
+                <div class="mood-scale" id="moodScale">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="comment-section">
+                    <label for="comment">Anything you'd like to share? (optional & anonymous)</label>
+                    <textarea id="comment" placeholder="What's influencing your mood? Any feedback for leadership?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>Submit Check-In</button>
+
+                <p class="privacy-note">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                    Your response is completely anonymous
+                </p>
+            </form>
+
+            <div class="success-view" id="successView">
+                <div class="success-icon">
+                    <svg width="40" height="40" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24">
+                        <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h2>Thank You!</h2>
+                <p>Your check-in has been recorded.</p>
+                <div class="success-mood" id="successMood"></div>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Your feedback helps us build a better workplace.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mood Elevator Levels
+        const moodLevels = [
+            { score: 14, name: 'Grateful', color: '#10b981' },
+            { score: 13, name: 'Wise', color: '#14b8a6' },
+            { score: 12, name: 'Creative', color: '#06b6d4' },
+            { score: 11, name: 'Resourceful', color: '#3b82f6' },
+            { score: 10, name: 'Hopeful', color: '#6366f1' },
+            { score: 9, name: 'Patient', color: '#8b5cf6' },
+            { score: 8, name: 'Interested', color: '#a855f7' },
+            { score: 7, name: 'Curious', color: '#d946ef' },
+            { score: 6, name: 'Bored', color: '#f97316' },
+            { score: 5, name: 'Irritated', color: '#ef4444' },
+            { score: 4, name: 'Worried', color: '#dc2626' },
+            { score: 3, name: 'Defensive', color: '#b91c1c' },
+            { score: 2, name: 'Judgmental', color: '#991b1b' },
+            { score: 1, name: 'Depressed', color: '#7f1d1d' }
+        ];
+
+        let selectedMood = null;
+        let currentWeekKey = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setCurrentWeek();
+            renderMoodScale();
+            checkExistingSubmission();
+
+            document.getElementById('surveyForm').addEventListener('submit', handleSubmit);
+        });
+
+        function getMonday(date) {
+            const d = new Date(date);
+            const day = d.getDay();
+            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+            return new Date(d.setDate(diff));
+        }
+
+        function setCurrentWeek() {
+            const monday = getMonday(new Date());
+            const sunday = new Date(monday);
+            sunday.setDate(sunday.getDate() + 6);
+
+            const options = { month: 'short', day: 'numeric' };
+            const mondayStr = monday.toLocaleDateString('en-US', options);
+            const sundayStr = sunday.toLocaleDateString('en-US', { ...options, year: 'numeric' });
+
+            document.getElementById('weekDisplay').textContent = `${mondayStr} – ${sundayStr}`;
+            currentWeekKey = monday.toISOString().split('T')[0];
+        }
+
+        function renderMoodScale() {
+            const scaleHTML = moodLevels.map(level => `
+                <label class="mood-option mood-${level.score}" onclick="selectMood(${level.score})">
+                    <input type="radio" name="mood" value="${level.score}">
+                    <div class="mood-indicator">${level.score}</div>
+                    <span class="mood-name">${level.name}</span>
+                </label>
+            `).join('');
+
+            document.getElementById('moodScale').innerHTML = scaleHTML;
+        }
+
+        function selectMood(score) {
+            selectedMood = score;
+            
+            document.querySelectorAll('.mood-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function checkExistingSubmission() {
+            const submissions = JSON.parse(localStorage.getItem('moodElevator_submissions')) || {};
+            const visitorId = getVisitorId();
+            
+            if (submissions[`${visitorId}_${currentWeekKey}`]) {
+                document.getElementById('alreadySubmitted').classList.add('show');
+                document.getElementById('surveyForm').classList.add('hidden');
+                
+                // Show success view with previous submission
+                const prev = submissions[`${visitorId}_${currentWeekKey}`];
+                showSuccess(prev.score, true);
+            }
+        }
+
+        function allowUpdate() {
+            document.getElementById('alreadySubmitted').classList.remove('show');
+            document.getElementById('surveyForm').classList.remove('hidden');
+            document.getElementById('successView').classList.remove('active');
+        }
+
+        function getVisitorId() {
+            let id = localStorage.getItem('moodElevator_visitorId');
+            if (!id) {
+                id = 'v_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('moodElevator_visitorId', id);
+            }
+            return id;
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            if (!selectedMood) return;
+
+            const region = document.getElementById('region').value;
+            const comment = document.getElementById('comment').value.trim();
+            const visitorId = getVisitorId();
+
+            // Create submission record
+            const submission = {
+                id: Date.now().toString(),
+                score: selectedMood,
+                region: region || null,
+                comment: comment || null,
+                week: currentWeekKey,
+                timestamp: new Date().toISOString()
+            };
+
+            // Save to shared responses (for admin dashboard)
+            const responses = JSON.parse(localStorage.getItem('moodElevator_responses')) || [];
+            
+            // Remove any existing response from this visitor for this week
+            const filteredResponses = responses.filter(r => 
+                !(r.visitorId === visitorId && r.week === currentWeekKey)
+            );
+            
+            filteredResponses.push({
+                ...submission,
+                visitorId: visitorId
+            });
+            
+            localStorage.setItem('moodElevator_responses', JSON.stringify(filteredResponses));
+
+            // Mark as submitted for this visitor
+            const submissions = JSON.parse(localStorage.getItem('moodElevator_submissions')) || {};
+            submissions[`${visitorId}_${currentWeekKey}`] = submission;
+            localStorage.setItem('moodElevator_submissions', JSON.stringify(submissions));
+
+            // Show success
+            showSuccess(selectedMood, false);
+        }
+
+        function showSuccess(score, isUpdate) {
+            const mood = moodLevels.find(m => m.score === score);
+            
+            document.getElementById('surveyForm').classList.add('hidden');
+            document.getElementById('alreadySubmitted').classList.remove('show');
+            
+            const successMood = document.getElementById('successMood');
+            successMood.style.background = `${mood.color}20`;
+            successMood.style.color = mood.color;
+            successMood.innerHTML = `
+                <span style="width: 12px; height: 12px; border-radius: 50%; background: ${mood.color}"></span>
+                You're feeling: ${mood.name}
+            `;
+
+            document.getElementById('successView').classList.add('active');
+        }
+
+        function getMoodByScore(score) {
+            return moodLevels.find(m => m.score === score) || moodLevels[7];
+        }
+    </script>
+</body>
+</html>
